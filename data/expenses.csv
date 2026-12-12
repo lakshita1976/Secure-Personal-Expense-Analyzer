@@ -1,0 +1,11 @@
+expense_id,date,category,subcategory,amount,payment_method,city,note
+EXP001,2026-03-10,food,,120,UPI,Puducherry,idli
+EXP002,2026-03-10,travel,,80,Cash,Chennai,college bus
+EXP003,2026-03-11,food,,200,UPI,Puducherry,meals
+EXP004,2026-03-11,shopping,,150,Card,Bangalore,notebook
+EXP005,2026-03-12,food,,90,Cash,Puducherry,tea and snacks
+EXP006,2026-03-12,health,,300,UPI,Chennai,tablets
+EXP007,2026-03-13,travel,,180,Cash,Puducherry,office travel
+EXP008,2026-03-14,shopping,,1200,Card,Chennai,t-shirt purchase
+EXP009,2026-03-15,bills,,249,UPI,Bangalore,recharge
+EXP010,2026-03-16,food,,450,Card,Puducherry,dinner

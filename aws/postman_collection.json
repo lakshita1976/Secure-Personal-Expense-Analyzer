@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "Secure Personal Expense Analyzer",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "base_url", "value": "http://127.0.0.1:5000"},
+    {"key": "token", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "1. Get API token",
+      "event": [{"listen": "test", "script": {"exec": [
+        "pm.collectionVariables.set('token', pm.response.json().token);"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{base_url}}/api/token",
+        "body": {"mode": "raw", "raw": "{\n  \"email\": \"demo@expense.com\",\n  \"password\": \"demo123\"\n}"}
+      }
+    },
+    {
+      "name": "2. POST /expense",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{token}}"}
+        ],
+        "url": "{{base_url}}/expense",
+        "body": {"mode": "raw", "raw": "{\n  \"expense_id\": \"EXP100\",\n  \"date\": \"2026-03-16\",\n  \"category\": \"food\",\n  \"amount\": 250,\n  \"payment_method\": \"Card\",\n  \"city\": \"Cuddalore\",\n  \"note\": \"dinner\"\n}"}
+      }
+    },
+    {
+      "name": "3. GET analytics",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": "{{base_url}}/api/analytics"
+      }
+    }
+  ]
+}

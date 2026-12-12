@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure Personal Expense Analyzer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">
+    <span class="logo">₹</span>
+    <div><h1>Secure Personal Expense Analyzer</h1><p>with GenAI Insights</p></div>
+  </a>
+  <nav>
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="add">Add expense</button>
+    <button class="tab" data-tab="records">Records</button>
+    <button class="tab" data-tab="ml">Prediction &amp; anomalies</button>
+  </nav>
+  <div class="user"><span id="userName"></span><button id="logoutBtn" class="logout">Log out</button></div>
+</header>
+
+<main>
+  <section id="dashboard" class="panel active">
+    <div class="stats" id="stats"></div>
+    <div class="grid2">
+      <div class="box"><h2>Category-wise spending</h2><canvas id="catChart"></canvas></div>
+      <div class="box"><h2>Daily trend</h2><canvas id="dailyChart"></canvas></div>
+      <div class="box"><h2>City-wise spending</h2><canvas id="cityChart"></canvas></div>
+      <div class="box"><h2>Payment method usage</h2><canvas id="payChart"></canvas></div>
+    </div>
+    <div class="box insights"><h2>GenAI insights</h2><ul id="insights"></ul></div>
+  </section>
+
+  <section id="add" class="panel">
+    <div class="box form-box">
+      <h2>Add expense</h2>
+      <p class="hint">Sends a POST /expense request, the same endpoint used with Postman in the report.</p>
+      <form id="expenseForm">
+        <label>Expense ID<input name="expense_id" placeholder="Auto (e.g. EXP011)"></label>
+        <label>Date<input type="date" name="date" required></label>
+        <label>Category
+          <select name="category" required>
+            <option>food</option><option>travel</option><option>shopping</option>
+            <option>health</option><option>bills</option><option>education</option>
+            <option>entertainment</option><option>other</option>
+          </select></label>
+        <label>Amount (₹)<input type="number" name="amount" min="1" step="0.01" required></label>
+        <label>Payment method
+          <select name="payment_method"><option>UPI</option><option>Cash</option><option>Card</option></select></label>
+        <label>City<input name="city" placeholder="Puducherry"></label>
+        <label class="wide">Note<input name="note" placeholder="dinner"></label>
+        <button type="submit" class="primary wide">Save expense</button>
+      </form>
+      <div id="formMsg" role="status"></div>
+    </div>
+  </section>
+
+  <section id="records" class="panel">
+    <div class="box">
+      <div class="row"><h2>Expense records</h2><div class="filters"><select id="ownerFilter" hidden><option value="">All users</option></select><input id="search" placeholder="Search rows"><button id="refreshBtn" class="secondary small">Refresh</button></div></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>expense_id</th><th>date</th><th>category</th><th>amount</th>
+          <th>payment_method</th><th>city</th><th>note</th><th class="owner-col" hidden>owner</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <button id="csvBtn" class="secondary">Download results CSV</button>
+    </div>
+  </section>
+
+  <section id="ml" class="panel">
+    <div class="stats" id="mlStats"></div>
+    <div class="box">
+      <h2>Transaction classification</h2>
+      <p class="hint">Deviation = amount ÷ average expense. Above 1.5× is a warning, above 2.5× is an anomaly.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>expense_id</th><th>date</th><th>category</th><th>amount</th><th>deviation</th><th>level</th><th>status</th></tr></thead>
+        <tbody id="mlRows"></tbody>
+      </table></div>
+    </div>
+  </section>
+</main>
+<footer>Sri Manakula Vinayagar Engineering College · Department of Information Technology</footer>
+<script src="app.js"></script>
+</body>
+</html>

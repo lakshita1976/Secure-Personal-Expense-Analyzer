@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<title>Create account · Expense Analyzer</title></head>
+<body class="auth">
+<a class="brand dark" href="/"><span class="logo">₹</span><b>Secure Personal Expense Analyzer</b></a>
+<div class="auth-card">
+  <h2>Create account</h2>
+  <form id="authForm" data-endpoint="/api/register">
+    <label>Full name<input name="name" autocomplete="name" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>Password<input type="password" name="password" minlength="6" autocomplete="new-password" required></label>
+    <label>Confirm password<input type="password" name="confirm" minlength="6" autocomplete="new-password" required></label>
+    <button class="primary" type="submit">Create account</button>
+  </form>
+  <div id="msg" role="alert"></div>
+  <p class="switch">Already have an account? <a href="/login">Log in</a></p>
+</div>
+<script src="auth.js"></script>
+</body></html>

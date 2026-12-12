@@ -1,0 +1,9 @@
+{
+  "expense_id": "EXP010",
+  "date": "2026-03-16",
+  "category": "food",
+  "amount": 250,
+  "payment_method": "Card",
+  "city": "Cuddalore",
+  "note": "dinner"
+}

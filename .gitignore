@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+expense.db
+storage/
+.venv/
+.env
+.secret_key

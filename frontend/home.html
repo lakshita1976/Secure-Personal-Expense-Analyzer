@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<title>Secure Personal Expense Analyzer</title></head>
+<body class="home">
+<header>
+  <a class="brand" href="/"><span class="logo">₹</span>
+    <div><h1>Secure Personal Expense Analyzer</h1><p>with GenAI Insights</p></div></a>
+  <nav id="homeNav"><a class="tab" href="/login">Log in</a><a class="tab active" href="/register">Create account</a></nav>
+</header>
+<section class="hero">
+  <div class="hero-text">
+    <h2>Know where your money goes, and where it’s heading.</h2>
+    <p>Record daily expenses, see category and city-wise spending, get next month’s forecast and catch unusual transactions before they become a habit.</p>
+    <div class="cta"><a class="primary" href="/register">Create free account</a><a class="secondary" href="/login">Log in</a></div>
+  </div>
+  <div class="receipt" aria-hidden="true">
+    <div class="r-head">March 2026</div>
+    <div class="r-row"><span>Food</span><span>₹860</span></div>
+    <div class="r-row"><span>Shopping</span><span>₹1,350</span></div>
+    <div class="r-row"><span>Health</span><span>₹300</span></div>
+    <div class="r-row"><span>Travel</span><span>₹260</span></div>
+    <div class="r-row"><span>Bills</span><span>₹249</span></div>
+    <div class="r-flag">₹1,200 t-shirt purchase flagged as anomaly</div>
+    <div class="r-row r-total"><span>Total</span><span>₹3,019</span></div>
+  </div>
+</section>
+<section class="features">
+  <div><h3>Expense ingestion</h3><p>Add expenses through the form or the POST /expense API, the same request used with Postman.</p></div>
+  <div><h3>Spending analytics</h3><p>Total, maximum, minimum, category, city and payment-method summaries, like the Athena queries.</p></div>
+  <div><h3>Prediction and anomalies</h3><p>Next month’s spending forecast and Normal, Warning or Anomaly status for every transaction.</p></div>
+  <div><h3>GenAI insights</h3><p>Plain-language explanations of your highest spending and practical saving suggestions.</p></div>
+  <div><h3>Secure access</h3><p>Hashed passwords, session login, user and admin roles, and an audit log of every action.</p></div>
+</section>
+<section class="flow box">
+  <h3>How it works</h3>
+  <ol><li>Create an account and log in.</li><li>Add your expenses.</li><li>The backend stores them in the database.</li><li>Analytics, ML and insights update instantly on your dashboard.</li></ol>
+</section>
+<footer>Sri Manakula Vinayagar Engineering College · Department of Information Technology</footer>
+<script>
+fetch("/api/me").then(r => r.ok ? r.json() : null).then(me => {
+  if (!me) return;
+  document.getElementById("homeNav").innerHTML =
+    `<span class="tab">Logged in as ${me.name}</span><a class="tab active" href="/dashboard">Open dashboard</a><a class="tab" href="/logout">Log out</a>`;
+});
+</script>
+</body></html>
